@@ -20,6 +20,10 @@
                 callback([]);
               }
             },
+            // The library inserts the list items as HTML.
+            template: function (mention) {
+              return Backdrop.checkPlain(mention);
+            },
             replace: function (mention) {
               return settings.prefix + mention + settings.suffix + ' ';
             },
