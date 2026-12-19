@@ -122,6 +122,19 @@ class MentionsCoreTestCase extends MentionsTestCase {
   }
 
   /**
+   * Test that autocomplete is on by default after install.
+   */
+  function testTextcompleteDefault() {
+    $settings = config_get('mentions.settings', 'mentions');
+    $this->assertTrue(!empty($settings['textcomplete']), 'Loading the textcomplete library is on by default.');
+
+    $admin = $this->backdropCreateUser(array('administer filters'));
+    $this->backdropLogin($admin);
+    $this->backdropGet('admin/config/content/mentions');
+    $this->assertFieldChecked('edit-mentions-textcomplete', 'The "Load textcomplete library" box is checked by default.');
+  }
+
+  /**
    * Test core Mentions functionality.
    */
   function testMentionsCore() {

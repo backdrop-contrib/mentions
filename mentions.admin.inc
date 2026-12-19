@@ -19,7 +19,7 @@ function mentions_form($form, $form_state) {
   $form['mentions']['textcomplete'] = array(
     '#type' => 'checkbox',
     '#title' => t('Load textcomplete library'),
-    '#default_value' => $settings['textcomplete'],
+    '#default_value' => !empty($settings['textcomplete']),
   );
 
   $form['mentions']['input'] = array(

@@ -370,7 +370,7 @@ function mentions_process_text_format($element, $form_state) {
     }
 
     $settings = config_get('mentions.settings', 'mentions');
-    if ($mentions_filter && $settings['textcomplete']) {
+    if ($mentions_filter && !empty($settings['textcomplete'])) {
       mentions_library_load();
 
       backdrop_add_js(array(
@@ -515,6 +515,7 @@ function mentions_library_load() {
  */
 function mentions_defaults() {
   return array(
+    'textcomplete' => TRUE,
     'input' => array(
       'prefix' => '[@',
       'suffix' => ']',

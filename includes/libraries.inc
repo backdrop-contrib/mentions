@@ -10,7 +10,7 @@
 function mentions_libraries_info() {
   $libraries = array();
   $settings = config_get('mentions.settings', 'mentions');
-  if ($settings['textcomplete']) {
+  if (!empty($settings['textcomplete'])) {
     $libraries['textcomplete'] = array(
       'name' => 'Textcomplete.js',
       'vendor url' => 'http://yuku-t.com/jquery-textcomplete/',

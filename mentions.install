@@ -79,6 +79,29 @@ function mentions_update_1000() {
 }
 
 /**
+ * Moves the "Load textcomplete library" setting to where the module reads it.
+ *
+ * The default config put it at the top level of mentions.settings, but the
+ * module reads it from the 'mentions' settings, so sites that never saved the
+ * settings form had no value there: autocomplete never loaded, and PHP 8 warns
+ * about the missing key. A value saved with the settings form is kept.
+ */
+function mentions_update_1001() {
+  $config = config('mentions.settings');
+  $settings = $config->get('mentions');
+  if (!is_array($settings)) {
+    $settings = array();
+  }
+  if (!isset($settings['textcomplete'])) {
+    $default = $config->get('textcomplete');
+    $settings['textcomplete'] = ($default === NULL) ? TRUE : (bool) $default;
+    $config->set('mentions', $settings);
+  }
+  $config->clear('textcomplete');
+  $config->save();
+}
+
+/**
  * Implements hook_install().
  */
 function mentions_install() {
