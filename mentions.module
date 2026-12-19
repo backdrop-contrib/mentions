@@ -452,34 +452,35 @@ function mentions_autocomplete($string = '') {
 
 /**
  * Check if the Mentions textcomplete library is present.
+ *
+ * A copy found by the Libraries module is preferred; otherwise the copy
+ * bundled with this module is used.
+ *
+ * @return bool
+ *   TRUE if a copy of the library was found, FALSE otherwise.
  */
 function mentions_library_exists() {
   $mentions_library = &backdrop_static('mentions_library', NULL);
 
-  if ($mentions_library === FALSE) {
-    return FALSE;
-  }
-
   if (is_null($mentions_library)) {
-    // Check for library via the Libraries module if present.
+    $mentions_library = FALSE;
+
+    // Check for the library via the Libraries module, if present. When the
+    // library isn't defined, libraries_detect() returns FALSE.
     if (module_exists('libraries')) {
       $textcomplete = libraries_detect('textcomplete');
-      if ($textcomplete['installed']) {
+      if (!empty($textcomplete['installed'])) {
         $mentions_library = 'libraries';
-
-        return TRUE;
       }
     }
 
-    // Check for library from the default location.
-    elseif (file_exists(backdrop_get_path('module', 'mentions') . '/textcomplete/dist/jquery.textcomplete.min.js')) {
+    // Fall back to the copy bundled with this module.
+    if (!$mentions_library && file_exists(backdrop_get_path('module', 'mentions') . '/textcomplete/dist/jquery.textcomplete.min.js')) {
       $mentions_library = 'default';
-
-      return TRUE;
     }
   }
 
-  return TRUE;
+  return $mentions_library !== FALSE;
 }
 
 /**
