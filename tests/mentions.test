@@ -224,4 +224,29 @@ class MentionsCoreTestCase extends MentionsTestCase {
       $this->assertFieldByName($name, $value);
     }
   }
+
+  /**
+   * Test that the autocomplete suggests active accounts only.
+   */
+  function testMentionsAutocomplete() {
+    $this->backdropLogin($this->adminUser);
+
+    // Enable Mentions filter.
+    $edit = array('filters[filter_mentions][status]' => TRUE);
+    $this->backdropPost('admin/config/content/formats/filtered_html', $edit, t('Save configuration'));
+
+    // Create an active and a blocked account whose names share a prefix.
+    $active = $this->backdropCreateUser();
+    $active->name = 'mentionstest_active';
+    user_save($active);
+    $blocked = $this->backdropCreateUser();
+    $blocked->name = 'mentionstest_blocked';
+    $blocked->status = 0;
+    user_save($blocked);
+
+    $this->backdropGet('mentions/autocomplete/filtered_html/mentionstest');
+    $names = backdrop_json_decode($this->backdropGetContent());
+    $this->assertTrue(is_array($names) && in_array('mentionstest_active', $names), 'Active account is suggested.');
+    $this->assertFalse(is_array($names) && in_array('mentionstest_blocked', $names), 'Blocked account is not suggested.');
+  }
 }

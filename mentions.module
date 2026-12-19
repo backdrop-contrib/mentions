@@ -404,8 +404,10 @@ function mentions_autocomplete($string = '') {
   if ($string) {
     $settings = config_get('mentions.settings', 'mentions');
 
+    // Only suggest active accounts.
     $query = new EntityFieldQuery();
     $query->entityCondition('entity_type', 'user')
+      ->propertyCondition('status', 1)
       ->range(0, 5)
       ->addMetaData('account', user_load(1));
 
