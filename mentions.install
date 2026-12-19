@@ -73,8 +73,9 @@ function mentions_update_last_removed() {
  * Implements hook_update_N().
  */
 function mentions_update_1000() {
-  $config = config('mentions .settings');
+  $config = config('mentions.settings');
   $config->set('mentions', update_variable_get('mentions', mentions_defaults()));
+  $config->save();
   update_variable_del('mentions');
 }
 
