@@ -28,23 +28,17 @@ Features
 jQuery textcomplete - Autocompletion of mentions (not working with CKEditor)
 --------------------------------------------------------------------------------
 
-The jQuery textcomplete library adds autocompletion of mentions, to install it
-follow these steps:
+The jQuery textcomplete library adds autocompletion of mentions. Version 0.3.6
+(MIT license) is included in the module's textcomplete folder, so no download is
+needed. Only the library's built files (textcomplete/dist) and its license are
+included.
 
-1. (optional) Download and install the Libraries API module.
-    http://backdrop.org/project/libraries
+If the Libraries API module is installed and a copy of the library exists in a
+libraries folder as 'textcomplete' (eg. libraries/textcomplete), that copy is
+used instead.
 
-2. Download the jQuery textcomplete library and extract and move it into your
-   libraries folder as 'textcomplete' (eg. sites/all/libraries/textcomplete).
-    https://github.com/Decipher/jquery-textcomplete/archive/master.zip
-
-
-
-Alternatively, you can use the Drush command 'mentions-library' or the Drush
-make entry provided below:
-
-  libraries[textcomplete][download][type] = get
-  libraries[textcomplete][download][url] = https://github.com/Decipher/jquery-textcomplete/archive/master.zip
+Autocompletion can be turned off with the 'Load textcomplete library' setting on
+the Mentions configuration form.
 
 
 
