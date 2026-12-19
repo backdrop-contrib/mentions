@@ -53,6 +53,11 @@ Customisation settings for input and output patterns are available via the
 Mentions configuration form:
 * http://[www.yoursite.com/path/to/backdrop]/admin/config/content/mentions
 
+AI Policy
+---------
+
+AI tools have been used to fix bugs and update this module.
+
 
 License
 -------
