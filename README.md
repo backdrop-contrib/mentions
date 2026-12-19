@@ -70,6 +70,7 @@ Current Maintainers
 -------------------
 
 - docwilmot (https://github.com/docwilmot)
+- stpaultim (https://github.com/stpaultim)
 
 Credit
 -------
