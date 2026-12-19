@@ -47,11 +47,11 @@ Usage / Configuration
 
 Once installed, the Mentions filter needs to be enabled on your desired Text
 formats, this can be done via the Text formats page.
-* http://[www.yoursite.com/path/to/backdrop]/admin/config/content/formats
+* /admin/config/content/formats
 
 Customisation settings for input and output patterns are available via the
 Mentions configuration form:
-* http://[www.yoursite.com/path/to/backdrop]/admin/config/content/mentions
+* /admin/config/content/mentions
 
 AI Policy
 ---------
