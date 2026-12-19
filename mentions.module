@@ -35,6 +35,7 @@ function mentions_menu() {
   $items['mentions/autocomplete/%'] = array(
     'title' => 'Mentions autocomplete',
     'page callback' => 'mentions_autocomplete',
+    'delivery callback' => 'backdrop_json_deliver',
     'access callback' => '_mentions_access',
     'access arguments' => array(2),
     'type' => MENU_CALLBACK,
@@ -398,6 +399,9 @@ function mentions_process_text_format($element, $form_state) {
  * Mentions autocomplete callback.
  *
  * @param string $string
+ *
+ * @return array
+ *   Up to five matching names, output as JSON by backdrop_json_deliver().
  */
 function mentions_autocomplete($string = '') {
   $matches = array();
@@ -449,7 +453,8 @@ function mentions_autocomplete($string = '') {
     }
   }
 
-  backdrop_json_output($matches);
+  // Displayed as JSON by the delivery callback backdrop_json_deliver().
+  return $matches;
 }
 
 /**
