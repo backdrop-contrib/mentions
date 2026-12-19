@@ -103,8 +103,32 @@ function mentions_update_1001() {
 }
 
 /**
+ * Adds the 'use mentions autocomplete' permission.
+ *
+ * The autocomplete used to be open to anyone who could use the text format,
+ * including anonymous visitors. It now needs this permission, which is given
+ * to authenticated people so they keep their suggestions. Anonymous visitors
+ * lose them; grant the permission to that role to bring them back.
+ */
+function mentions_update_1002() {
+  _mentions_grant_autocomplete();
+}
+
+/**
  * Implements hook_install().
  */
 function mentions_install() {
   config_set('mentions.settings', 'mentions', mentions_defaults());
+  _mentions_grant_autocomplete();
+}
+
+/**
+ * Lets authenticated people use the autocomplete, as they could before.
+ *
+ * Safe to run more than once.
+ */
+function _mentions_grant_autocomplete() {
+  if (user_role_load('authenticated')) {
+    user_role_grant_permissions('authenticated', array('use mentions autocomplete'));
+  }
 }

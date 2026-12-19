@@ -14,10 +14,12 @@ Features
 * An Input filter to convert [@username] or [@#uid] to the user's profile.
 * Customizable input ([@username], [@#uid]) and output (@username) patterns,
   including support for the Token module.
-* Optional: autocompletion of mentions using the jQuery textcomplete library.
-  This currently does not work with CKEditor   and consequently has not been 
-  tested. A configuration option is available to prevent loading the 
-  textcomplete library.
+* Optional: autocompletion of mentions in plain textareas, using the jQuery
+  textcomplete library. It does not work in editors such as CKEditor 5 or
+  TinyMCE, so on a text format that uses one of them, mentions are typed by
+  hand (the filter still works). Only people with the 'Use Mentions
+  autocomplete' permission get suggestions. A configuration option is available
+  to prevent loading the textcomplete library.
 * Integrations with:
   * Machine name - Use a Machine name field as the mention source.
   * Rules - React to created, updated and deleted mentions.
@@ -25,10 +27,15 @@ Features
 
 
 
-jQuery textcomplete - Autocompletion of mentions (not working with CKEditor)
+jQuery textcomplete - Autocompletion of mentions (plain textareas only)
 --------------------------------------------------------------------------------
 
-The jQuery textcomplete library adds autocompletion of mentions. Version 0.3.6
+The jQuery textcomplete library adds autocompletion of mentions. It only works
+in plain textareas: on a text format with an editor such as CKEditor 5 (the
+default for the Basic format) or TinyMCE, no suggestions appear. To see it, use
+a text format that has the Mentions filter enabled and no editor.
+
+Version 0.3.6
 (MIT license) is included in the module's textcomplete folder, so no download is
 needed. Only the library's built files (textcomplete/dist) and its license are
 included.
@@ -39,6 +46,11 @@ used instead.
 
 Autocompletion can be turned off with the 'Load textcomplete library' setting on
 the Mentions configuration form.
+
+Suggesting names lets people see who has an account, so it needs the 'Use
+Mentions autocomplete' permission. Authenticated people are given it when the
+module is installed or updated; anonymous visitors are not. Grant it to other
+roles on the Permissions page if you want them to get suggestions.
 
 
 

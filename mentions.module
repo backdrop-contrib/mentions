@@ -20,6 +20,18 @@ foreach (module_list() as $module) {
 define('MENTIONS_TEXTCOMPLETE_PATH', 'textcomplete');
 
 /**
+ * Implements hook_permission().
+ */
+function mentions_permission() {
+  return array(
+    'use mentions autocomplete' => array(
+      'title' => t('Use Mentions autocomplete'),
+      'description' => t('Look up people by name while typing a mention. Without it, mentions still work but names are not suggested.'),
+    ),
+  );
+}
+
+/**
  * Implements hook_menu().
  */
 function mentions_menu() {
@@ -46,9 +58,13 @@ function mentions_menu() {
 
 /**
  * Access callback for autocompletion menu item.
+ *
+ * Needs the 'use mentions autocomplete' permission as well as access to a text
+ * format that has the Mentions filter, so visitors who can use a format (such
+ * as anonymous visitors on Basic) can't list people's names.
  */
 function _mentions_access($format_id = '') {
-  if (user_access("use text format {$format_id}")) {
+  if (user_access('use mentions autocomplete') && user_access("use text format {$format_id}")) {
     $filter = filter_list_format($format_id);
     if (isset($filter['filter_mentions']) && $filter['filter_mentions']->status) {
       return TRUE;
@@ -371,7 +387,7 @@ function mentions_process_text_format($element, $form_state) {
     }
 
     $settings = config_get('mentions.settings', 'mentions');
-    if ($mentions_filter && !empty($settings['textcomplete'])) {
+    if ($mentions_filter && !empty($settings['textcomplete']) && user_access('use mentions autocomplete')) {
       mentions_library_load();
 
       backdrop_add_js(array(
