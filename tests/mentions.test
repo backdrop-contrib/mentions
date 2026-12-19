@@ -262,4 +262,38 @@ class MentionsCoreTestCase extends MentionsTestCase {
     $this->assertTrue(is_array($names) && in_array('mentionstest_active', $names), 'Active account is suggested.');
     $this->assertFalse(is_array($names) && in_array('mentionstest_blocked', $names), 'Blocked account is not suggested.');
   }
+
+  /**
+   * Test that the autocomplete needs the 'use mentions autocomplete' permission.
+   */
+  function testMentionsAutocompletePermission() {
+    // Enable Mentions filter on a format that anonymous visitors can use.
+    $this->backdropLogin($this->adminUser);
+    $edit = array('filters[filter_mentions][status]' => TRUE);
+    $this->backdropPost('admin/config/content/formats/filtered_html', $edit, t('Save configuration'));
+    $this->backdropLogout();
+    $url = 'mentions/autocomplete/filtered_html/' . $this->authUser->name;
+
+    // Authenticated people get it by default (given on install).
+    $role = user_role_load('authenticated');
+    $this->assertTrue(in_array('use mentions autocomplete', $role->permissions), 'Authenticated people are given the permission on install.');
+    $this->backdropLogin($this->authUser);
+    $this->backdropGet($url);
+    $this->assertResponse(200, 'A logged-in person can use the autocomplete.');
+    $names = backdrop_json_decode($this->backdropGetContent());
+    $this->assertTrue(is_array($names) && in_array($this->authUser->name, $names), 'A logged-in person gets names.');
+    $this->backdropLogout();
+
+    // Anonymous visitors can use the format, but not the name lookup.
+    $anonymous = user_role_load('anonymous');
+    $this->assertTrue(in_array('use text format filtered_html', $anonymous->permissions), 'Anonymous visitors can use the Basic format.');
+    $this->backdropGet($url);
+    $this->assertResponse(403, 'Anonymous visitors cannot use the autocomplete.');
+
+    // Taking the permission from authenticated people turns it off for them.
+    user_role_revoke_permissions('authenticated', array('use mentions autocomplete'));
+    $this->backdropLogin($this->authUser);
+    $this->backdropGet($url);
+    $this->assertResponse(403, 'Without the permission, a logged-in person cannot use the autocomplete.');
+  }
 }
